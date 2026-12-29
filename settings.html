@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Calendar settings</title>
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <div class="panel">
+    <header class="head drag">
+      <h1 data-i18n="set.title">Settings</h1>
+      <button id="close" class="x" data-i18n-title="common.close" title="Close">✕</button>
+    </header>
+
+    <div class="body">
+      <nav>
+        <button data-tab="general" class="on" data-i18n="tab.general">General</button>
+        <button data-tab="language" data-i18n="tab.language">Language</button>
+        <button data-tab="themes" data-i18n="tab.themes">Themes</button>
+        <button data-tab="categories" data-i18n="tab.categories">Categories</button>
+        <button data-tab="birthdays" data-i18n="tab.birthdays">Birthdays</button>
+        <button data-tab="yearly" data-i18n="tab.yearly">Yearly events</button>
+        <button data-tab="recurring" data-i18n="tab.recurring">Recurring</button>
+        <button data-tab="continuous" data-i18n="tab.continuous">Continuous</button>
+        <button data-tab="data" data-i18n="tab.data">Save location</button>
+        <button data-tab="about" data-i18n="tab.about">About</button>
+      </nav>
+
+      <main>
+        <section id="tab-general">
+          <h2 data-i18n="tab.general">General</h2>
+          <label class="row">
+            <span data-i18n="gen.autostart">Start with Windows</span>
+            <input type="checkbox" class="switch" id="optAuto">
+          </label>
+          <label class="row">
+            <span data-i18n="gen.dark">Dark mode</span>
+            <input type="checkbox" class="switch" id="optDark">
+          </label>
+          <div class="row stack">
+            <span data-i18n="gen.transCal">Calendar transparency</span>
+            <div class="slide">
+              <input type="range" id="optTrans" min="0" max="70" step="1">
+              <input type="number" id="optTransNum" min="0" max="70" step="1"><span>%</span>
+            </div>
+          </div>
+          <div class="row stack">
+            <span data-i18n="gen.transSet">Settings window transparency</span>
+            <div class="slide">
+              <input type="range" id="optSTrans" min="0" max="70" step="1">
+              <input type="number" id="optSTransNum" min="0" max="70" step="1"><span>%</span>
+            </div>
+          </div>
+          <p class="hint" data-i18n="gen.transHint">Drag the slider, or type an exact value from 0 to 70.</p>
+          <div class="row stack">
+            <span data-i18n="gen.panelSide">Day panel opens on the</span>
+            <div class="seg" id="optSide">
+              <button data-side="left" data-i18n="gen.sideLeft">Left</button>
+              <button data-side="right" data-i18n="gen.sideRight">Right</button>
+              <button data-side="top" data-i18n="gen.sideTop">Top</button>
+              <button data-side="bottom" data-i18n="gen.sideBottom">Bottom</button>
+            </div>
+          </div>
+          <p class="hint" data-i18n="gen.sideHint">If there isn't enough room on that side of the screen, it opens on the opposite side instead.</p>
+        </section>
+
+        <section id="tab-language" hidden>
+          <h2 data-i18n="lang.title">Language</h2>
+          <p class="hint" data-i18n="lang.hint"></p>
+          <div class="row">
+            <div class="rowtext">
+              <span data-i18n="lang.interface">Interface language</span>
+              <small data-i18n="lang.interfaceHint"></small>
+            </div>
+            <select id="optLang">
+              <option value="en">English</option>
+              <option value="hr">Hrvatski</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="rowtext">
+              <span data-i18n="lang.holidays">Holiday names</span>
+              <small data-i18n="lang.holidaysHint"></small>
+            </div>
+            <select id="optHolLang">
+              <option value="en">English</option>
+              <option value="hr">Hrvatski</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="rowtext">
+              <span data-i18n="lang.dates">Day and month names</span>
+              <small data-i18n="lang.datesHint"></small>
+            </div>
+            <select id="optDateLang">
+              <option value="en">English</option>
+              <option value="hr">Hrvatski</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="rowtext">
+              <span data-i18n="lang.font">Font</span>
+              <small data-i18n="lang.fontHint"></small>
+            </div>
+            <button id="fontBtn" class="fontbtn"></button>
+          </div>
+          <div class="fontbox" id="fontBox" hidden>
+            <input id="fontSearch" data-i18n-placeholder="lang.fontSearch" placeholder="Search fonts" spellcheck="false">
+            <div class="fontlist" id="fontList"></div>
+            <div class="fontfoot">
+              <button id="fontReset" class="linkbtn" data-i18n="lang.fontReset">Reset to Verdana</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="tab-themes" hidden>
+          <h2 data-i18n="theme.title">Themes</h2>
+          <p class="hint" data-i18n="theme.hint"></p>
+          <div class="row">
+            <span data-i18n="theme.label">Theme</span>
+            <select id="optTheme"></select>
+          </div>
+          <div class="swatches" id="themeSwatches"></div>
+          <p class="hint" id="themeNote"></p>
+          <div class="row">
+            <div class="rowtext">
+              <span data-i18n="theme.colors">Colors</span>
+              <small id="paletteName"></small>
+            </div>
+            <button id="paletteReset" data-i18n="palette.reset">Reset colors</button>
+          </div>
+          <p class="hint" data-i18n="theme.colorsHint"></p>
+          <div class="palette" id="paletteList"></div>
+        </section>
+
+        <section id="tab-categories" hidden>
+          <h2 data-i18n="cat.title">Categories</h2>
+          <p class="hint" data-i18n="cat.hint"></p>
+          <div id="catList"></div>
+          <button id="catAdd" class="primary" data-i18n="cat.add">+ Add category</button>
+        </section>
+
+        <section id="tab-birthdays" hidden>
+          <h2 data-i18n="bdl.title">Birthdays</h2>
+          <p class="hint" data-i18n="bdl.hint"></p>
+          <div class="addrow">
+            <input id="bdName" data-i18n-placeholder="common.name" placeholder="Name">
+            <input id="bdDate" data-i18n-placeholder="common.datePlaceholder" placeholder="DD/MM/YYYY">
+            <button id="bdAdd" class="primary" data-i18n="common.add">Add</button>
+          </div>
+          <p id="bdError" class="err"></p>
+          <label class="row">
+            <span data-i18n="common.editing">Editing enabled</span>
+            <input type="checkbox" class="switch" id="bdEdit">
+          </label>
+          <div id="bdList"></div>
+        </section>
+
+        <section id="tab-yearly" hidden>
+          <h2 data-i18n="yr.title">Yearly events</h2>
+          <p class="hint" data-i18n="yr.hint"></p>
+          <div class="addrow">
+            <input id="yName" class="grow" data-i18n-placeholder="yr.namePlaceholder" placeholder="Name, e.g. Wedding anniversary">
+            <input id="yDate" data-i18n-placeholder="common.datePlaceholder" placeholder="DD/MM/YYYY">
+            <select id="yCat"></select>
+            <button id="yAdd" class="primary" data-i18n="common.add">Add</button>
+          </div>
+          <p id="yError" class="err"></p>
+          <label class="row">
+            <span data-i18n="common.editing">Editing enabled</span>
+            <input type="checkbox" class="switch" id="yEdit">
+          </label>
+          <div id="yList"></div>
+        </section>
+
+        <section id="tab-recurring" hidden>
+          <h2 data-i18n="rec.title">Recurring events</h2>
+          <p class="hint" data-i18n="rec.hint"></p>
+          <div id="rForm"></div>
+          <p id="rError" class="err"></p>
+          <label class="row">
+            <span data-i18n="common.editing">Editing enabled</span>
+            <input type="checkbox" class="switch" id="rEdit">
+          </label>
+          <div id="rList"></div>
+        </section>
+
+        <section id="tab-continuous" hidden>
+          <h2 data-i18n="cont.title">Continuous events</h2>
+          <p class="hint" data-i18n="cont.hint"></p>
+          <div id="cForm"></div>
+          <p id="cError" class="err"></p>
+          <label class="row">
+            <span data-i18n="common.editing">Editing enabled</span>
+            <input type="checkbox" class="switch" id="cEdit">
+          </label>
+          <div id="cList"></div>
+        </section>
+
+        <section id="tab-data" hidden>
+          <h2 data-i18n="data.title">Save location</h2>
+          <p class="hint" data-i18n="data.hint1"></p>
+          <code id="dirPath"></code>
+          <p class="hint" id="dirNote"></p>
+          <div class="btns left">
+            <button id="dirChoose" class="primary" data-i18n="data.change">Change folder…</button>
+            <button id="dirReset" data-i18n="data.reset">Use default location</button>
+            <button id="dirOpen" data-i18n="data.open">Open folder</button>
+          </div>
+          <p class="hint" data-i18n="data.hint2"></p>
+        </section>
+
+        <section id="tab-about" hidden>
+          <h2 data-i18n="tab.about">About</h2>
+          <div class="about">
+            <img class="aboutIcon" src="icon.ico" alt="">
+            <div class="aboutName" id="aboutName"></div>
+            <div class="aboutVersion" id="aboutVersion"></div>
+            <p class="hint" data-i18n="about.desc"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script src="frame.js"></script>
+  <script src="datepicker.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

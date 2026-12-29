@@ -1,0 +1,100 @@
+/* Colour themes. "Default" has no block here: it is just the plain light / dark mode.
+   Every other theme sets the whole palette and replaces light / dark mode (it is applied as <html data-skin="name">).
+   Loaded after the page's own stylesheet, so these values win.
+
+   --paper-rgb        background of the panels (the transparency setting still applies)
+   --cell-rgb/-a      day boxes, --tint-a: weekend and holiday tint, --weekend-rgb / --holiday-rgb: their colors
+   --ink / --muted    text;   --line / --line-strong  thin lines and borders
+   --teal             the accent (selected things, buttons), --on-accent: text on the accent
+   --rust / --danger  holidays, the default event color, warnings
+   --pop-bg / --input / --btn   menus, text fields, buttons                                              */
+
+/* ---- Ocean: light, blue ---- */
+:root[data-skin="ocean"] {
+  color-scheme: light;
+  --paper-rgb: 222, 238, 247; --cell-rgb: 255, 255, 255; --cell-a: 0.62; --tint-a: 0.32;
+  --weekend-rgb: 56, 135, 200; --holiday-rgb: 240, 120, 90;
+  --ink: #0f2f45; --muted: #4a6679; --line: rgba(15, 47, 69, 0.14); --line-strong: rgba(15, 47, 69, 0.3);
+  --teal: #17709c; --on-accent: #ffffff; --rust: #a83d22; --danger: #a83d22;
+  --pop-bg: #f2f9fd; --input: #ffffff; --btn: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Forest: dark, green ---- */
+:root[data-skin="forest"] {
+  color-scheme: dark;
+  --paper-rgb: 20, 36, 28; --cell-rgb: 255, 255, 255; --cell-a: 0.07; --tint-a: 0.26;
+  --weekend-rgb: 90, 170, 130; --holiday-rgb: 224, 140, 90;
+  --ink: #e1efe5; --muted: #8fae9a; --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.3);
+  --teal: #6fcf97; --on-accent: #0f2418; --rust: #f0a574; --danger: #f0a574;
+  --pop-bg: #1d3328; --input: #0f1f17; --btn: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Sunset: dark, warm orange and plum ---- */
+:root[data-skin="sunset"] {
+  color-scheme: dark;
+  --paper-rgb: 46, 28, 40; --cell-rgb: 255, 255, 255; --cell-a: 0.07; --tint-a: 0.26;
+  --weekend-rgb: 200, 110, 160; --holiday-rgb: 255, 150, 70;
+  --ink: #fde8dc; --muted: #c9a395; --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.3);
+  --teal: #ff8a5c; --on-accent: #2b1208; --rust: #ffb07a; --danger: #ffb07a;
+  --pop-bg: #3a2434; --input: #24121d; --btn: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Midnight: dark, deep blue ---- */
+:root[data-skin="midnight"] {
+  color-scheme: dark;
+  --paper-rgb: 14, 22, 41; --cell-rgb: 255, 255, 255; --cell-a: 0.07; --tint-a: 0.26;
+  --weekend-rgb: 96, 140, 230; --holiday-rgb: 240, 120, 100;
+  --ink: #e3eaf6; --muted: #8b9bb8; --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.3);
+  --teal: #5aa2ff; --on-accent: #08162e; --rust: #ff9a86; --danger: #ff9a86;
+  --pop-bg: #182640; --input: #0b1426; --btn: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Lavender: light, purple ---- */
+:root[data-skin="lavender"] {
+  color-scheme: light;
+  --paper-rgb: 238, 232, 251; --cell-rgb: 255, 255, 255; --cell-a: 0.62; --tint-a: 0.3;
+  --weekend-rgb: 140, 110, 210; --holiday-rgb: 232, 110, 140;
+  --ink: #2b2150; --muted: #615986; --line: rgba(43, 33, 80, 0.14); --line-strong: rgba(43, 33, 80, 0.3);
+  --teal: #6c4cba; --on-accent: #ffffff; --rust: #b02e60; --danger: #b02e60;
+  --pop-bg: #f7f4fd; --input: #ffffff; --btn: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Rose: light, pink ---- */
+:root[data-skin="rose"] {
+  color-scheme: light;
+  --paper-rgb: 252, 234, 239; --cell-rgb: 255, 255, 255; --cell-a: 0.62; --tint-a: 0.3;
+  --weekend-rgb: 200, 110, 170; --holiday-rgb: 235, 90, 90;
+  --ink: #46202c; --muted: #8d5f6d; --line: rgba(70, 32, 44, 0.14); --line-strong: rgba(70, 32, 44, 0.3);
+  --teal: #c13a64; --on-accent: #ffffff; --rust: #a31f28; --danger: #a31f28;
+  --pop-bg: #fff4f7; --input: #ffffff; --btn: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Sand: light, warm paper ---- */
+:root[data-skin="sand"] {
+  color-scheme: light;
+  --paper-rgb: 244, 235, 218; --cell-rgb: 255, 255, 255; --cell-a: 0.55; --tint-a: 0.3;
+  --weekend-rgb: 190, 150, 90; --holiday-rgb: 200, 90, 70;
+  --ink: #3b2d1c; --muted: #6e5d46; --line: rgba(59, 45, 28, 0.14); --line-strong: rgba(59, 45, 28, 0.3);
+  --teal: #9a5515; --on-accent: #ffffff; --rust: #9a3322; --danger: #9a3322;
+  --pop-bg: #fbf5e8; --input: #fffaf0; --btn: rgba(255, 255, 255, 0.65);
+}
+
+/* ---- Mint: light, fresh green ---- */
+:root[data-skin="mint"] {
+  color-scheme: light;
+  --paper-rgb: 224, 244, 235; --cell-rgb: 255, 255, 255; --cell-a: 0.62; --tint-a: 0.3;
+  --weekend-rgb: 70, 160, 150; --holiday-rgb: 240, 130, 100;
+  --ink: #11382c; --muted: #436a5b; --line: rgba(17, 56, 44, 0.14); --line-strong: rgba(17, 56, 44, 0.3);
+  --teal: #14805e; --on-accent: #ffffff; --rust: #a8401f; --danger: #a8401f;
+  --pop-bg: #f1fbf6; --input: #ffffff; --btn: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- High contrast: black and yellow ---- */
+:root[data-skin="contrast"] {
+  color-scheme: dark;
+  --paper-rgb: 0, 0, 0; --cell-rgb: 255, 255, 255; --cell-a: 0.12; --tint-a: 0.35;
+  --weekend-rgb: 80, 140, 255; --holiday-rgb: 255, 90, 90;
+  --ink: #ffffff; --muted: #d0d0d0; --line: rgba(255, 255, 255, 0.35); --line-strong: rgba(255, 255, 255, 0.7);
+  --teal: #ffd60a; --on-accent: #000000; --rust: #ff8a80; --danger: #ff8a80;
+  --pop-bg: #111111; --input: #000000; --btn: rgba(255, 255, 255, 0.15);
+}

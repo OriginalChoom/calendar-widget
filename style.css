@@ -1,0 +1,176 @@
+:root {
+  --alpha: 0.95;                       /* 1 - transparency, set from settings */
+  --paper-rgb: 232, 237, 232;
+  --cell-rgb: 255, 255, 255;
+  --cell-a: 0.6;
+  --tint-a: 0.3;
+  --weekend-rgb: 80, 120, 170;
+  --holiday-rgb: 181, 82, 59;
+  --ink: #1e2b2f;
+  --muted: #6b7a78;
+  --line: rgba(30, 43, 47, 0.12);
+  --line-strong: rgba(30, 43, 47, 0.28);
+  --teal: #2e6b5c;
+  --rust: #8f3e2b;                     /* holiday text + default event color */
+  --pop-bg: #f6f8f6;
+}
+
+:root[data-theme="dark"] {
+  --paper-rgb: 30, 38, 42;
+  --cell-a: 0.07;
+  --tint-a: 0.26;
+  --weekend-rgb: 110, 150, 210;
+  --holiday-rgb: 220, 110, 80;
+  --ink: #e4ebe9;
+  --muted: #8fa09d;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --teal: #62b8a1;
+  --rust: #eea48c;
+  --pop-bg: #222c31;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: var(--font, Verdana, "Segoe UI", system-ui, sans-serif);
+  color: var(--ink);
+  user-select: none;
+}
+
+button { font: inherit; color: inherit; }
+.drag { -webkit-app-region: drag; }
+.drag button { -webkit-app-region: no-drag; }
+
+/* window resize handles (see frame.js) */
+.rz { position: fixed; z-index: 50; -webkit-app-region: no-drag; }
+.rz-n, .rz-s { left: 12px; right: 12px; height: 6px; cursor: ns-resize; }
+.rz-e, .rz-w { top: 12px; bottom: 12px; width: 6px; cursor: ew-resize; }
+.rz-n { top: 0; } .rz-s { bottom: 0; } .rz-e { right: 0; } .rz-w { left: 0; }
+.rz-ne, .rz-nw, .rz-se, .rz-sw { width: 14px; height: 14px; }
+.rz-ne { top: 0; right: 0; cursor: nesw-resize; }
+.rz-nw { top: 0; left: 0; cursor: nwse-resize; }
+.rz-se { bottom: 0; right: 0; cursor: nwse-resize; }
+.rz-sw { bottom: 0; left: 0; cursor: nesw-resize; }
+
+.cal {
+  background: rgba(var(--paper-rgb), var(--alpha));
+  border-radius: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  position: relative;
+}
+
+/* calendar header */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 2px 4px 10px; gap: 4px 8px; }
+h1 { flex: 0 0 auto; margin: 0; font: 400 28px var(--font, Verdana, "Segoe UI", system-ui, sans-serif); text-transform: capitalize; white-space: nowrap; }
+.nav { display: flex; gap: 4px; flex: none; margin-left: auto; }
+.nav button {
+  border: 0; background: transparent; border-radius: 8px;
+  height: 30px; min-width: 30px; font-size: 18px; cursor: pointer;
+}
+.nav button.wide { font-size: 13px; padding: 0 10px; }
+.nav button:hover { background: rgba(var(--cell-rgb), 0.18); }
+
+.dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding-bottom: 4px; }
+.dow span { text-align: center; font-size: 12px; color: var(--muted); }
+
+.grid { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(6, 1fr); gap: 4px; min-height: 0; }
+
+.cell {
+  background: rgba(var(--cell-rgb), calc(var(--alpha) * var(--cell-a)));
+  border-radius: 8px; padding: 4px 5px;
+  display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 0;
+  cursor: pointer; overflow: hidden;
+}
+.cell.weekend { background: rgba(var(--weekend-rgb), calc(var(--alpha) * var(--weekend-a, var(--tint-a)))); }
+.cell.holiday { background: rgba(var(--holiday-rgb), calc(var(--alpha) * var(--holiday-a, var(--tint-a)))); }
+.cell.other { opacity: 0.45; }
+.cell:hover { box-shadow: inset 0 0 0 1px var(--teal); }
+.cell.selected { box-shadow: inset 0 0 0 2px var(--teal); }
+
+.top { display: flex; align-items: center; justify-content: space-between; }
+.more { font-size: 10px; color: var(--muted); }
+.num { font-size: 12px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 10px; }
+.cell.holiday .num { color: var(--rust); }
+.cell.today .num { background: var(--teal); color: var(--on-accent, #fff); }
+.ln { font-size: 11px; line-height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ln.hol { color: var(--rust); font-weight: 600; }
+.ln.note { opacity: 0.85; }
+.ln.sub { color: var(--muted); padding-left: 10px; }      /* age under a birthday name */
+.ln.tag::before {                      /* category color dot */
+  content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 3px;
+  background: var(--c, var(--rust)); margin-right: 4px; vertical-align: 1px;
+}
+
+/* small menus: the ⋯ button, and right-click on a day */
+.ctx {
+  display: none; position: absolute; width: 250px; z-index: 6;
+  background: var(--pop-bg); border-radius: 12px; padding: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.ctx.open { display: block; }
+.ctx button {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  border-radius: 8px; padding: 9px 10px; font-size: 13px; cursor: pointer;
+}
+.ctx button:hover { background: var(--line); }
+.ctxhint { margin: 4px 10px 6px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.pop {
+  display: none; position: absolute; top: 68px; right: 14px; width: 190px; z-index: 5;
+  background: var(--pop-bg); border-radius: 12px; padding: 6px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.pop.open { display: block; }
+.pop button {
+  display: block; width: 100%; text-align: left; border: 0; background: transparent;
+  border-radius: 8px; padding: 9px 10px; font-size: 13px; cursor: pointer;
+}
+.pop button:hover { background: var(--line); }
+.pop button.danger { color: var(--rust); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+
+/* continuous events: one bar across the days (clicks go through to the day underneath) */
+.lanes { flex: none; }
+.spanbar {
+  align-self: start; z-index: 2; pointer-events: none; height: 14px; line-height: 14px;
+  padding: 0 6px; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--c, var(--rust)); color: var(--on, #fff);
+}
+.spanbar.begins { margin-left: 3px; border-top-left-radius: 5px; border-bottom-left-radius: 5px; }
+.spanbar.ends { margin-right: 3px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; }
+
+/* right-click menu: long titles are cut off, and the "remove from this day" entries sit under a line */
+.ctx button { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ctxRec:not(:empty) { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+#ctxRec button { color: var(--rust); }
+
+/* click the month name to jump to any month */
+.monthbtn {
+  display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap;
+  border: 0; background: transparent; margin: 0 0 0 -8px; padding: 0 8px; border-radius: 10px;
+  font: inherit; color: inherit; text-transform: inherit; cursor: pointer;
+}
+.monthbtn:hover { background: rgba(var(--cell-rgb), 0.18); }
+.caret { font-size: 14px; color: var(--muted); }
+.mpop {
+  display: none; position: absolute; top: 66px; left: 14px; width: 264px; z-index: 6;
+  background: var(--pop-bg); border-radius: 12px; padding: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+}
+.mpop.open { display: block; }
+.mpHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+.mpGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.mpop button { border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; border-radius: 8px; text-transform: capitalize; }
+.mpNav { font-size: 18px; padding: 2px 12px; }
+.mpMonth { padding: 9px 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mpop button:hover { background: var(--line); }
+.mpMonth.now { box-shadow: inset 0 0 0 1px var(--teal); }
+.mpMonth.on { background: var(--teal); color: var(--on-accent, #fff); }

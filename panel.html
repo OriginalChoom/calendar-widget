@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Day</title>
+  <link rel="stylesheet" href="panel.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <!-- full editor -->
+  <div class="day" id="day">
+    <header class="head">
+      <div>
+        <h2 id="dayTitle"></h2>
+        <p id="daySub"></p>
+        <p id="dayHol" class="hol"></p>
+      </div>
+      <button id="close" class="x" data-i18n-title="common.close" title="Close">✕</button>
+    </header>
+
+    <section class="sec schedule">
+      <h3 data-i18n="panel.schedule">Schedule</h3>
+      <div class="addrow">
+        <input id="evTitle" class="grow" data-i18n-placeholder="panel.whatHappening" placeholder="What's happening?" spellcheck="false">
+        <input id="evTime" class="time" placeholder="HH:MM">
+        <select id="evCat"></select>
+        <button id="evAdd" class="primary" data-i18n="common.add">Add</button>
+      </div>
+      <p id="evErr" class="err"></p>
+      <div class="list" id="evList"></div>
+    </section>
+
+    <section class="sec allday">
+      <h3 data-i18n="panel.allDay">All day</h3>
+      <div class="adbox">
+        <textarea id="adText" data-i18n-placeholder="panel.allDayPlaceholder" placeholder="Write something for the whole day…" spellcheck="false"></textarea>
+        <div class="adbar">
+          <select id="adCat"></select>
+          <button id="adAdd" class="primary" data-i18n="common.add">Add</button>
+        </div>
+      </div>
+      <div class="list" id="adList"></div>
+    </section>
+
+    <section class="sec notes">
+      <h3 data-i18n="panel.notes">Notes</h3>
+      <textarea id="dayNote" data-i18n-placeholder="panel.notesPlaceholder" placeholder="Notes for this day" spellcheck="false"></textarea>
+    </section>
+  </div>
+
+  <!-- clean read-only schedule (one day, or several side by side) -->
+  <div class="view" id="view">
+    <button id="vClose" class="x vclose" data-i18n-title="common.close" title="Close">✕</button>
+    <div class="vcols" id="vCols"></div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="holidays.js"></script>
+  <script src="shared.js"></script>
+  <script src="frame.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

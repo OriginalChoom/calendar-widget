@@ -1,0 +1,63 @@
+{
+  "name": "calendar-widget",
+  "version": "1.0.3",
+  "description": "A calendar that lives on your desktop.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "Marko",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.3.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "My Own Personal Calendar By Me",
+  "build": {
+    "appId": "com.personalcalendar.app",
+    "productName": "My Own Personal Calendar By Me",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "*.js",
+      "!setup-packaging.js",
+      "*.html",
+      "*.css",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "My Own Personal Calendar By Me",
+      "artifactName": "My-Own-Personal-Calendar-By-Me-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "My-Own-Personal-Calendar-By-Me-Portable-${version}.${ext}"
+    }
+  }
+}

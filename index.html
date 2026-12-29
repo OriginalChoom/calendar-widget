@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Calendar</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <section class="cal">
+    <header class="bar drag">
+      <h1><button id="monthBtn" class="monthbtn" data-i18n-title="nav.pickMonth" title="Choose month"><span id="monthTitle"></span><span class="caret">▾</span></button></h1>
+      <div class="nav">
+        <button id="prev" data-i18n-title="nav.prev" title="Previous month">‹</button>
+        <button id="today" class="wide" data-i18n="nav.today">Today</button>
+        <button id="next" data-i18n-title="nav.next" title="Next month">›</button>
+        <button id="menu" data-i18n-title="nav.menu" title="Menu">⋯</button>
+      </div>
+    </header>
+    <div class="dow" id="dow"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="pop" id="pop">
+      <button id="optOpen" data-i18n="menu.settings">Settings…</button>
+      <button id="optAbout" data-i18n="menu.about">About</button>
+      <button id="optQuit" class="danger" data-i18n="menu.quit">Quit calendar</button>
+    </div>
+
+    <div class="mpop" id="monthPop"></div>
+
+    <div class="ctx" id="ctx">
+      <button id="ctxSchedule">Show schedule</button>
+      <button id="ctxOpen" data-i18n="ctx.open">Open day</button>
+      <div id="ctxRec"></div>
+      <p class="ctxhint" data-i18n="ctx.hint">Hold Ctrl while right-clicking to compare days</p>
+    </div>
+  </section>
+
+  <script src="i18n.js"></script>
+  <script src="holidays.js"></script>
+  <script src="shared.js"></script>
+  <script src="frame.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
